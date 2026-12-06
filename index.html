@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vathare Kirana</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eaf6f3;--card:#fff;--tx:#12312e;--mu:#5f7a76;--pr:#0f9d8a;--rd:#e5484d;--or:#f59e0b;--bd:#d8eae6;--sh:0 4px 14px #0f9d8a22}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b1a;--card:#152826;--tx:#e9f7f4;--mu:#8fb0aa;--pr:#2dd4bf;--rd:#ff7b7f;--or:#fbbf24;--bd:#1f3a37;--sh:0 4px 14px #0006}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+header{padding:24px 20px 60px;background:linear-gradient(135deg,#0f9d8a,#22c55e);color:#fff;border-radius:0 0 30px 30px}h1{margin:0;font-size:26px;letter-spacing:.3px}header small{opacity:.9}
+main{padding:0 16px;max-width:560px;margin:16px auto 0;position:relative}main.ov{margin-top:-40px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;box-shadow:var(--sh)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .card{margin:0}
+.lbl{color:var(--mu);font-size:13px}.big{font-size:24px;font-weight:700;margin-top:2px}
+.red{color:var(--rd)}.grn{color:var(--pr)}.org{color:var(--or)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}
+.row b{display:block}.row small{color:var(--mu)}
+button{font:inherit;border:0;border-radius:14px;padding:13px 16px;background:linear-gradient(135deg,#0f9d8a,#22c55e);color:#fff;font-weight:600;box-shadow:0 3px 10px #0f9d8a44}
+button.g{background:transparent;color:var(--pr);border:1px solid var(--pr)}button.r{background:var(--rd)}button.s{padding:8px 12px;font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.acts button{flex:1}
+input,textarea{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin:4px 0 10px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -4px 20px #0f9d8a26;padding:0 6px env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;color:var(--mu);border-radius:14px;padding:8px 2px;margin:6px 2px;font-size:12px;box-shadow:none}nav button.on{color:var(--pr);background:var(--bd)}
+.sheetbg{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;z-index:20}
+.sheet{background:var(--card);width:100%;max-width:560px;margin:0 auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+h2{margin:16px 0 4px;font-size:17px}.back{background:var(--card);color:var(--pr);padding:8px 14px;box-shadow:var(--sh)}
+.pill{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bd);color:var(--mu)}.empty{color:var(--mu);padding:12px 0}input:focus,textarea:focus{outline:2px solid var(--pr)}.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#0f9d8a,#22c55e);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}.row{justify-content:flex-start}.row>:last-child{margin-left:auto;text-align:right}.k1{border-top:4px solid var(--rd)}.k2{border-top:4px solid var(--or)}.k3{border-top:4px solid var(--pr)}.k4{border-top:4px solid #8b5cf6}
+</style></head><body>
+<header><h1>🛒 Vathare Kirana</h1><small id="dt"></small></header>
+<main id="m"></main>
+<nav id="nav"></nav>
+<div id="sh"></div>
+<script>
+var S={c:[],s:[],i:[]},tab='home',sel=null,q='',KEY='vathare_kirana_v1';
+try{var raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function days(d){return Math.max(0,Math.round((new Date(today())-new Date(d))/864e5))}
+function rs(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function nice(d){return d?new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'}):''}
+function bal(c){return c.t.reduce(function(a,x){return a+(x.k=='u'?x.a:-x.a)},0)}
+function since(c){var p=c.t.filter(function(x){return x.k=='p'}).map(function(x){return x.d}).sort().pop();
+ if(p)return days(p);var u=c.t.map(function(x){return x.d}).sort()[0];return u?days(u):0}
+function owe(s){return s.t.reduce(function(a,x){return a+(x.k=='b'?x.a:-x.a)},0)}
+function nextDue(s){var b=s.t.filter(function(x){return x.k=='b'&&x.due}).map(function(x){return x.due}).sort();return b[0]}
+function ask(title,f,cb){var h='<div class="sheetbg"><div class="sheet"><h2 style="margin-top:0">'+esc(title)+'</h2>';
+ f.forEach(function(x,i){h+='<div class="lbl">'+x.l+'</div><input id="f'+i+'" type="'+(x.t||'text')+'"'+(x.t=='number'?' inputmode="decimal"':'')+' value="'+esc(x.v||'')+'">'});
+ h+='<div class="acts"><button class="g" id="cx">Cancel</button><button id="ok">Save</button></div></div></div>';
+ $('sh').innerHTML=h;$('cx').onclick=function(){$('sh').innerHTML=''};
+ $('ok').onclick=function(){var v=f.map(function(x,i){return $('f'+i).value.trim()});if(cb(v)!==false){$('sh').innerHTML='';save();go()}}}
+function msg(t,cb){$('sh').innerHTML='<div class="sheetbg"><div class="sheet"><p>'+esc(t)+'</p><div class="acts"><button class="g" id="cx">No</button><button class="r" id="ok">Yes, delete</button></div></div></div>';
+ $('cx').onclick=function(){$('sh').innerHTML=''};$('ok').onclick=function(){$('sh').innerHTML='';cb();save();go()}}
+function go(){
+ $('dt').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+ var T=[['home','🏠','Home'],['cust','👥','Customers'],['sup','🚚','Suppliers'],['stk','📦','Stock'],['bak','💾','Backup']];
+ $('nav').innerHTML=T.map(function(t){return '<button class="'+(tab==t[0]?'on':'')+'" onclick="tab=\''+t[0]+'\';sel=null;q=\'\';go()"><div style="font-size:20px">'+t[1]+'</div>'+t[2]+'</button>'}).join('');
+ var v={home:home,cust:cust,sup:sup,stk:stk,bak:bak}[tab]();$('m').innerHTML=v;$('m').className=(tab=='home')?'ov':'';window.scrollTo(0,0)}
+function home(){
+ var rec=S.c.reduce(function(a,c){return a+Math.max(0,bal(c))},0),ow=S.s.reduce(function(a,s){return a+Math.max(0,owe(s))},0),
+ td=0;S.c.forEach(function(c){c.t.forEach(function(x){if(x.k=='p'&&x.d==today())td+=x.a})});
+ var od=S.c.filter(function(c){return bal(c)>0&&since(c)>=15}).sort(function(a,b){return since(b)-since(a)}),
+ low=S.i.filter(function(x){return x.q<=x.m}).length;
+ var h='<div class="grid"><div class="card k1"><div class="lbl">💰 To receive (udhar)</div><div class="big red">'+rs(rec)+'</div></div>'+
+ '<div class="card k2"><div class="lbl">🚚 I owe suppliers</div><div class="big org">'+rs(ow)+'</div></div>'+
+ '<div class="card k3"><div class="lbl">✅ Collected today</div><div class="big grn">'+rs(td)+'</div></div>'+
+ '<div class="card k4"><div class="lbl">📦 Low stock items</div><div class="big">'+low+'</div></div></div>';
+ h+='<h2>Overdue (15+ days no payment)</h2><div class="card">';
+ h+=od.length?od.map(function(c){return '<div class="row" onclick="sel=\''+c.id+'\';tab=\'cust\';go()"><div><b>'+esc(c.n)+'</b><small>'+since(c)+' days since last payment</small></div><b class="red">'+rs(bal(c))+'</b></div>'}).join(''):'<div class="empty">Nobody overdue. 🎉</div>';
+ h+='</div>';
+ var ds=S.s.filter(function(s){return owe(s)>0&&nextDue(s)}).sort(function(a,b){return nextDue(a)<nextDue(b)?-1:1}).slice(0,5);
+ if(ds.length)h+='<h2>Supplier payments due</h2><div class="card">'+ds.map(function(s){var d=nextDue(s);return '<div class="row" onclick="sel=\''+s.id+'\';tab=\'sup\';go()"><div><b>'+esc(s.n)+'</b><small>Due '+nice(d)+(d<today()?' · late':'')+'</small></div><b class="org">'+rs(owe(s))+'</b></div>'}).join('')+'</div>';
+ return h}
+function cust(){
+ if(sel){var c=S.c.find(function(x){return x.id==sel});if(!c){sel=null;return cust()}
+  var b=bal(c);return '<button class="back" onclick="sel=null;go()">← All customers</button><div class="card"><b style="font-size:20px">'+esc(c.n)+'</b><div class="lbl">'+esc(c.p||'No phone')+'</div>'+
+  '<div class="big '+(b>0?'red':'grn')+'">'+rs(b)+'</div><div class="lbl">'+(b>0?'pending · '+since(c)+' days since last payment':'all clear')+'</div>'+
+  '<div class="acts"><button onclick="addT(\''+c.id+'\',\'u\')">+ Udhar given</button><button class="g" onclick="addT(\''+c.id+'\',\'p\')">Payment received</button></div>'+
+  '<div class="acts">'+(c.p&&b>0?'<button class="g s" onclick="remind(\''+c.id+'\')">WhatsApp reminder</button>':'')+'<button class="g s" onclick="delC(\''+c.id+'\')">Delete customer</button></div></div>'+
+  '<h2>History</h2><div class="card">'+(c.t.length?c.t.slice().sort(function(a,b){return a.d<b.d?1:-1}).map(function(x){return '<div class="row"><div><b>'+(x.k=='u'?'Udhar':'Paid')+'</b><small>'+nice(x.d)+(x.n?' · '+esc(x.n):'')+'</small></div><div><b class="'+(x.k=='u'?'red':'grn')+'">'+(x.k=='u'?'+':'−')+rs(x.a)+'</b> <button class="g s" onclick="delT(\''+c.id+'\',\''+x.id+'\')">✕</button></div></div>'}).join(''):'<div class="empty">No entries yet.</div>')+'</div>'}
+ var L=S.c.filter(function(c){return c.n.toLowerCase().indexOf(q.toLowerCase())>=0}).sort(function(a,b){return bal(b)-bal(a)});
+ return '<input placeholder="Search customer…" value="'+esc(q)+'" oninput="q=this.value;lst()"><button style="width:100%" onclick="newC()">+ Add customer</button><div class="card" id="lst">'+cl(L)+'</div>'}
+function cl(L){return L.length?L.map(function(c){var b=bal(c);return '<div class="row" onclick="sel=\''+c.id+'\';go()"><div class="av">'+esc(c.n.charAt(0).toUpperCase())+'</div><div><b>'+esc(c.n)+'</b><small>'+(b>0?since(c)+' days since last payment':'No dues')+'</small></div><b class="'+(b>0?'red':'grn')+'">'+rs(b)+'</b></div>'}).join(''):'<div class="empty">No customers yet. Tap “Add customer”.</div>'}
+function lst(){var L=S.c.filter(function(c){return c.n.toLowerCase().indexOf(q.toLowerCase())>=0}).sort(function(a,b){return bal(b)-bal(a)});$('lst').innerHTML=cl(L)}
+function newC(){ask('New customer',[{l:'Name',v:''},{l:'Phone (optional, with 91)',t:'tel',v:''}],function(v){if(!v[0])return false;var c={id:uid(),n:v[0],p:v[1].replace(/\D/g,''),t:[]};S.c.push(c);sel=c.id})}
+function addT(id,k){var c=S.c.find(function(x){return x.id==id});ask(k=='u'?'Udhar given':'Payment received',[{l:'Amount (₹)',t:'number'},{l:'Date',t:'date',v:today()},{l:'Note (optional)'}],function(v){var a=parseFloat(v[0]);if(!(a>0))return false;c.t.push({id:uid(),k:k,a:a,d:v[1]||today(),n:v[2]})})}
+function delT(c,t){msg('Delete this entry?',function(){var x=S.c.find(function(y){return y.id==c});x.t=x.t.filter(function(y){return y.id!=t})})}
+function delC(id){msg('Delete this customer and all entries?',function(){S.c=S.c.filter(function(x){return x.id!=id});sel=null})}
+function remind(id){var c=S.c.find(function(x){return x.id==id});var t='Namaste '+c.n+', your pending balance at Vathare Kirana is '+rs(bal(c))+'. Please pay when you can. Thank you!';window.open('https://wa.me/'+(c.p.length==10?'91'+c.p:c.p)+'?text='+encodeURIComponent(t),'_blank')}
+function sup(){
+ if(sel){var s=S.s.find(function(x){return x.id==sel});if(!s){sel=null;return sup()}var o=owe(s);
+  return '<button class="back" onclick="sel=null;go()">← All suppliers</button><div class="card"><b style="font-size:20px">'+esc(s.n)+'</b><div class="big '+(o>0?'org':'grn')+'">'+rs(o)+'</div><div class="lbl">'+(o>0?'I owe this supplier':'all paid')+'</div>'+
+  '<div class="acts"><button onclick="addS(\''+s.id+'\',\'b\')">+ Stock bought</button><button class="g" onclick="addS(\''+s.id+'\',\'p\')">I paid</button></div><div class="acts"><button class="g s" onclick="delS(\''+s.id+'\')">Delete supplier</button></div></div>'+
+  '<h2>History</h2><div class="card">'+(s.t.length?s.t.slice().sort(function(a,b){return a.d<b.d?1:-1}).map(function(x){return '<div class="row"><div><b>'+(x.k=='b'?'Bought: '+esc(x.n||'stock'):'Paid'+(x.n?': '+esc(x.n):''))+'</b><small>'+nice(x.d)+(x.due?' · due '+nice(x.due):'')+'</small></div><div><b class="'+(x.k=='b'?'org':'grn')+'">'+rs(x.a)+'</b> <button class="g s" onclick="delX(\''+s.id+'\',\''+x.id+'\')">✕</button></div></div>'}).join(''):'<div class="empty">No entries yet.</div>')+'</div>'}
+ return '<button style="width:100%" onclick="newS()">+ Add supplier</button><div class="card">'+(S.s.length?S.s.map(function(s){var o=owe(s),d=nextDue(s);return '<div class="row" onclick="sel=\''+s.id+'\';go()"><div><b>'+esc(s.n)+'</b><small>'+(o>0&&d?'Due '+nice(d):'No dues')+'</small></div><b class="'+(o>0?'org':'grn')+'">'+rs(o)+'</b></div>'}).join(''):'<div class="empty">No suppliers yet.</div>')+'</div>'}
+function newS(){ask('New supplier',[{l:'Name / company'}],function(v){if(!v[0])return false;var s={id:uid(),n:v[0],t:[]};S.s.push(s);sel=s.id})}
+function addS(id,k){var s=S.s.find(function(x){return x.id==id});var f=[{l:k=='b'?'What stock? (e.g. Rice 10 bags)':'Note (optional)'},{l:'Amount (₹)',t:'number'},{l:'Date',t:'date',v:today()}];if(k=='b')f.push({l:'Pay by (optional)',t:'date'});
+ ask(k=='b'?'Stock bought on udhar':'Payment made',f,function(v){var a=parseFloat(v[1]);if(!(a>0))return false;s.t.push({id:uid(),k:k,n:v[0],a:a,d:v[2]||today(),due:v[3]||''})})}
+function delX(s,t){msg('Delete this entry?',function(){var x=S.s.find(function(y){return y.id==s});x.t=x.t.filter(function(y){return y.id!=t})})}
+function delS(id){msg('Delete this supplier and all entries?',function(){S.s=S.s.filter(function(x){return x.id!=id});sel=null})}
+function stk(){return '<button style="width:100%" onclick="newI()">+ Add item</button><div class="card">'+(S.i.length?S.i.map(function(x){var lw=x.q<=x.m;return '<div class="row"><div><b>'+esc(x.n)+(lw?' <span class="pill red">low</span>':'')+'</b><small>'+x.q+' '+esc(x.u)+' · alert at '+x.m+'</small></div><div><button class="g s" onclick="adj(\''+x.id+'\',-1)">−</button> <button class="g s" onclick="setI(\''+x.id+'\')">'+x.q+'</button> <button class="g s" onclick="adj(\''+x.id+'\',1)">+</button></div></div>'}).join(''):'<div class="empty">No stock items yet.</div>')+'</div>'}
+function newI(){ask('New stock item',[{l:'Item name'},{l:'Unit (kg, packet, bag…)',v:'pcs'},{l:'Quantity now',t:'number',v:'0'},{l:'Alert when quantity is at or below',t:'number',v:'5'}],function(v){if(!v[0])return false;S.i.push({id:uid(),n:v[0],u:v[1]||'pcs',q:parseFloat(v[2])||0,m:parseFloat(v[3])||0})})}
+function adj(id,d){var x=S.i.find(function(y){return y.id==id});x.q=Math.max(0,x.q+d);save();go()}
+function setI(id){var x=S.i.find(function(y){return y.id==id});ask(x.n,[{l:'Quantity ('+x.u+')',t:'number',v:x.q},{l:'Alert at or below',t:'number',v:x.m}],function(v){x.q=parseFloat(v[0])||0;x.m=parseFloat(v[1])||0})}
+function bak(){return '<div class="card"><b>Backup your data</b><p class="lbl">Data is stored on this phone. Tap “Show backup”, copy it, and paste it in WhatsApp (send to yourself) or Google Keep/Drive. Do this every week.</p>'+
+ '<div class="acts"><button onclick="showB()">Show backup</button></div><textarea id="bt" rows="6" placeholder="Backup text appears here. To restore, paste it here and tap Restore."></textarea>'+
+ '<div class="acts"><button class="g" onclick="copyB()">Copy</button><button class="g" onclick="restB()">Restore</button></div><div class="lbl" id="bm"></div></div>'}
+function showB(){$('bt').value=JSON.stringify(S);$('bm').textContent='Backup ready. Tap Copy.'}
+function copyB(){var t=$('bt');if(!t.value)showB();t.select();try{navigator.clipboard.writeText(t.value).then(function(){$('bm').textContent='Copied ✓'},function(){document.execCommand('copy');$('bm').textContent='Copied ✓'})}catch(e){try{document.execCommand('copy');$('bm').textContent='Copied ✓'}catch(e2){$('bm').textContent='Select the text and copy manually.'}}}
+function restB(){try{var d=JSON.parse($('bt').value);if(!d.c||!d.s||!d.i)throw 0;msg('Replace all current data with this backup?',function(){S=d})}catch(e){$('bm').textContent='This is not a valid backup.'}}
+go();
+</script></body></html>
