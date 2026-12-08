@@ -1,18 +1,24 @@
-# Vathare Kirana
+# Vathare Kirana — Store Management
 
-Plain HTML/CSS/JS app (no build step) hosted on GitHub Pages, with Supabase for login and database.
+A simple, fast digital ledger and store management app built for **Vathare Kirana** to handle daily shop operations—customer credit (*udhar*), supplier payments, stock tracking, and daily sales—from any phone or computer with live sync.
 
-## Files
-- index.html, css/styles.css, js/*.js: the app. Only js/config.js holds the Supabase URL and publishable key.
-- sql/002_upgrade.sql: run once in the Supabase SQL Editor (live updates, safe stock changes).
-- Keep the original setup SQL (tables, IDs, activity log, security rules) as sql/001_schema.sql for your records.
+---
 
-## Run locally
-In IntelliJ: right-click index.html > Open in > Browser (do not double-click the file).
+## What It Does
 
-## Deploy
-Commit and push to the main branch. GitHub Pages updates in 1-2 minutes. Hard refresh (Ctrl+Shift+R) to see changes.
+* **Customer Khata (*Udhar* & Payments):** Maintain clear customer balances, log credit purchases, record repayments, and track how many days have passed since a customer's last payment.
+* **Supplier Accounts & Dues:** Keep track of wholesale purchases, payments made to suppliers, pending balances, and upcoming payment due dates.
+* **Live Stock Inventory:** Update item quantities on the fly with instant sync across devices so stock counts stay accurate at the counter.
+* **Daily Sales Register:** Record daily shop sales with built-in safeguards to prevent duplicate entries for the same date.
+* **Multi-Staff Access & History:** Supports authorized shop staff accounts, safe record deletion, conflict protection when two people update at once, and a full activity log.
 
-## Safety
-This repository is public. Only the Supabase URL and the publishable key may be in it.
-Never commit the service_role key, the database password, or any Anthropic API key.
+---
+
+## Ownership & Usage Rights
+
+© 2026 **Vathare Kirana**. All rights reserved.
+* **Designed & Developed by:** Asim Sutar
+
+* **Proprietary Ownership:** This application, including its source code, user interface, workflows, and associated business data, is the exclusive property of **Vathare Kirana**.
+* **Authorized Use Only:** Access to and use of this system is strictly restricted to the proprietor and authorized staff of Vathare Kirana for internal store management, inventory tracking, and accounting purposes.
+* **Restrictions:** Unauthorized copying, modification, distribution, reverse engineering, or commercial reuse of this software or any data stored within it is strictly prohibited without prior written consent from the owner.
